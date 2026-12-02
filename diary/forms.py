@@ -2,6 +2,12 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 from .models import Entry
+import base64
+import io
+import uuid
+
+from django.core.files.base import ContentFile
+from PIL import Image
 
 from django.contrib.auth.forms import (
     AuthenticationForm,

@@ -14,6 +14,8 @@ urlpatterns = [
     ),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
 
+    path("theme/", views.set_theme, name="set_theme"),
+
     # Восстановление пароля
     path(
         "password-reset/",
