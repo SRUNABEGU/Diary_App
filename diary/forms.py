@@ -1,20 +1,20 @@
-from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
-from django.contrib.auth.models import User
-from .models import Entry
 import base64
 import io
 import uuid
 
-from django.core.files.base import ContentFile
-from PIL import Image
-
+from django import forms
 from django.contrib.auth.forms import (
     AuthenticationForm,
     PasswordResetForm,
     SetPasswordForm,
     UserCreationForm,
 )
+from django.contrib.auth.models import User
+from django.core.files.base import ContentFile
+from PIL import Image
+
+from .models import Entry
+
 
 class BootstrapMixin:
     def __init__(self, *args, **kwargs):
@@ -60,7 +60,7 @@ class EntryForm(BootstrapMixin, forms.ModelForm):
             raise forms.ValidationError("Некорректный формат рисунка.")
 
         try:
-            raw = base64.b64decode(data[len(prefix):], validate=True)
+            raw = base64.b64decode(data[len(prefix) :], validate=True)
             Image.open(io.BytesIO(raw)).verify()  # это точно картинка?
         except Exception:
             raise forms.ValidationError("Не удалось прочитать рисунок.")

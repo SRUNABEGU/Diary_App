@@ -1,13 +1,11 @@
 from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
-from django.db.models import Q
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
-
-from .themes import THEMES
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -18,6 +16,7 @@ from django.views.generic import (
 
 from .forms import EntryForm, RegisterForm
 from .models import Entry
+from .themes import THEMES
 
 
 def register(request):
@@ -43,7 +42,6 @@ def home(request):
 
 
 class OwnEntryMixin(LoginRequiredMixin):
-
     model = Entry
 
     def get_queryset(self):
@@ -96,10 +94,13 @@ class EntryDeleteView(OwnEntryMixin, DeleteView):
     template_name = "diary/entry_confirm_delete.html"
     success_url = reverse_lazy("entry_list")
 
+
 @require_POST
 def set_theme(request):
     next_url = request.POST.get("next", "/")
-    if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+    if not url_has_allowed_host_and_scheme(
+        next_url, allowed_hosts={request.get_host()}
+    ):
         next_url = "/"
 
     response = redirect(next_url)

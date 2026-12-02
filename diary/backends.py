@@ -3,7 +3,6 @@ from django.contrib.auth.backends import ModelBackend
 
 
 class EmailOrUsernameBackend(ModelBackend):
-
     def authenticate(self, request, username=None, password=None, **kwargs):
         user = super().authenticate(
             request, username=username, password=password, **kwargs
@@ -12,10 +11,10 @@ class EmailOrUsernameBackend(ModelBackend):
             return user
 
         if username and password and "@" in username:
-            UserModel = get_user_model()
+            user_model = get_user_model()
             try:
-                found = UserModel.objects.get(email__iexact=username)
-            except (UserModel.DoesNotExist, UserModel.MultipleObjectsReturned):
+                found = user_model.objects.get(email__iexact=username)
+            except (user_model.DoesNotExist, user_model.MultipleObjectsReturned):
                 return None
             if found.check_password(password) and self.user_can_authenticate(found):
                 return found
