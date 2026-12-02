@@ -8,6 +8,19 @@
   <a href="{% url 'entry_create' %}" class="btn btn-primary">Новая запись</a>
 </div>
 
+<form method="get" class="row g-2 mb-4">
+  <div class="col">
+    <input type="search" name="q" value="{{ query }}"
+           class="form-control" placeholder="Поиск по заголовку или тексту">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-outline-primary">Найти</button>
+    {% if query %}
+      <a href="{% url 'entry_list' %}" class="btn btn-outline-secondary">Сбросить</a>
+    {% endif %}
+  </div>
+</form>
+
 {% for entry in entries %}
   <div class="card mb-3 shadow-sm">
     <div class="card-body">
@@ -25,7 +38,11 @@
   </div>
 {% empty %}
   <div class="text-center text-body-secondary py-5">
-    Записей пока нет. <a href="{% url 'entry_create' %}">Создайте первую</a>.
+    {% if query %}
+      По запросу «{{ query }}» ничего не найдено.
+    {% else %}
+      Записей пока нет. <a href="{% url 'entry_create' %}">Создайте первую</a>.
+    {% endif %}
   </div>
 {% endfor %}
 
@@ -34,7 +51,8 @@
     <ul class="pagination justify-content-center">
       {% if page_obj.has_previous %}
         <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a>
+          <a class="page-link"
+             href="?{% if query %}q={{ query|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">Назад</a>
         </li>
       {% endif %}
       <li class="page-item disabled">
@@ -44,7 +62,8 @@
       </li>
       {% if page_obj.has_next %}
         <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+          <a class="page-link"
+             href="?{% if query %}q={{ query|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">Вперёд</a>
         </li>
       {% endif %}
     </ul>

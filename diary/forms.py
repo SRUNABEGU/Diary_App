@@ -24,6 +24,12 @@ class RegisterForm(BootstrapMixin, UserCreationForm):
         model = User
         fields = ("username", "email")
 
+    def clean_email(self):
+        email = self.cleaned_data["email"]
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("Пользователь с таким email уже существует.")
+        return email
+
 
 class EntryForm(BootstrapMixin, forms.ModelForm):
     class Meta:
@@ -35,7 +41,9 @@ class EntryForm(BootstrapMixin, forms.ModelForm):
 
 
 class LoginForm(BootstrapMixin, AuthenticationForm):
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].label = "Имя пользователя или email"
 
 
 class ResetForm(BootstrapMixin, PasswordResetForm):

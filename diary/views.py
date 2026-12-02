@@ -3,6 +3,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
+from django.db.models import Q
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -38,7 +39,6 @@ def home(request):
 
 
 class OwnEntryMixin(LoginRequiredMixin):
-    """Доступ только к записям текущего пользователя."""
 
     model = Entry
 
@@ -50,6 +50,20 @@ class EntryListView(OwnEntryMixin, ListView):
     template_name = "diary/entry_list.html"
     context_object_name = "entries"
     paginate_by = 10
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        query = self.request.GET.get("q", "").strip()
+        if query:
+            queryset = queryset.filter(
+                Q(title__icontains=query) | Q(content__icontains=query)
+            )
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["query"] = self.request.GET.get("q", "").strip()
+        return context
 
 
 class EntryDetailView(OwnEntryMixin, DetailView):
