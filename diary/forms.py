@@ -38,12 +38,50 @@ class RegisterForm(BootstrapMixin, UserCreationForm):
 
 
 class EntryForm(BootstrapMixin, forms.ModelForm):
+    # Сюда JavaScript кладёт рисунок в виде текста (data URL)
+    drawing_data = forms.CharField(required=False, widget=forms.HiddenInput)
+    # Флаг «удалить существующий рисунок»
+    remove_drawing = forms.BooleanField(required=False, widget=forms.HiddenInput)
+
     class Meta:
         model = Entry
         fields = ("title", "content")
         widgets = {
-            "content": forms.Textarea(attrs={"rows": 10}),
+            "content": forms.Textarea(attrs={"class": "paper-text", "rows": 1}),
         }
+
+    def clean_drawing_data(self):
+        data = self.cleaned_data.get("drawing_data")
+        if not data:
+            return None
+
+        prefix = "data:image/png;base64,"
+        if not data.startswith(prefix):
+            raise forms.ValidationError("Некорректный формат рисунка.")
+
+        try:
+            raw = base64.b64decode(data[len(prefix):], validate=True)
+            Image.open(io.BytesIO(raw)).verify()  # это точно картинка?
+        except Exception:
+            raise forms.ValidationError("Не удалось прочитать рисунок.")
+
+        if len(raw) > 5 * 1024 * 1024:
+            raise forms.ValidationError("Рисунок слишком большой.")
+        return raw
+
+    def save(self, commit=True):
+        entry = super().save(commit=False)
+        raw = self.cleaned_data.get("drawing_data")
+
+        if raw:
+            name = f"{uuid.uuid4().hex}.png"
+            entry.handwritten.save(name, ContentFile(raw), save=False)
+        elif self.cleaned_data.get("remove_drawing"):
+            entry.handwritten = None
+
+        if commit:
+            entry.save()
+        return entry
 
 
 class LoginForm(BootstrapMixin, AuthenticationForm):

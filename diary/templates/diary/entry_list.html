@@ -31,9 +31,14 @@
       <p class="card-text text-body-secondary mb-2">
         {{ entry.content|truncatechars:150 }}
       </p>
-      <small class="text-body-secondary">
-        {{ entry.created_at|date:"d.m.Y H:i" }}
-      </small>
+      {% if entry.handwritten %}
+        <span class="badge text-bg-secondary mb-2">✎ есть рисунок</span>
+      {% endif %}
+      <div>
+        <small class="text-body-secondary">
+          {{ entry.created_at|date:"d.m.Y H:i" }}
+        </small>
+      </div>
     </div>
   </div>
 {% empty %}

@@ -41,3 +41,65 @@
   --bs-link-hover-color: #a8c8ff;
   --bs-link-hover-color-rgb: 168, 200, 255;
 }
+
+/* Лист: текст + прозрачный слой рисунка */
+.paper-wrap {
+  overflow-x: auto;
+}
+
+.paper {
+  position: relative;
+  container-type: inline-size;
+  min-width: 640px;
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 1px var(--bs-border-color);
+  overflow: hidden;
+}
+
+.paper-text {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 3cqw;
+  font-family: system-ui, sans-serif;
+  font-size: 2.4cqw;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+}
+
+textarea.paper-text {
+  min-height: 50cqw;
+}
+
+.paper-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* в режиме печати клики проходят к тексту */
+}
+
+.paper.draw-mode .paper-canvas {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none; /* перо и палец рисуют, а не прокручивают страницу */
+}
+
+.paper-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}

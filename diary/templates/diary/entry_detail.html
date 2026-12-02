@@ -12,7 +12,16 @@
         · Изменена: {{ entry.updated_at|date:"d.m.Y H:i" }}
       {% endif %}
     </p>
-    <div class="mb-4">{{ entry.content|linebreaks }}</div>
+
+    <div class="paper-wrap mb-4">
+      <div class="paper">
+        <div class="paper-text">{{ entry.content }}</div>
+        {% if entry.handwritten %}
+          <img src="{{ entry.handwritten.url }}" alt="Пометки и рисунок"
+               class="paper-overlay">
+        {% endif %}
+      </div>
+    </div>
 
     <a href="{% url 'entry_list' %}" class="btn btn-outline-secondary">К списку</a>
     <a href="{% url 'entry_update' entry.pk %}" class="btn btn-primary">Редактировать</a>
