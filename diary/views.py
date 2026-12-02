@@ -1,7 +1,18 @@
 from django.contrib.auth import login
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
 
-from .forms import RegisterForm
+from .forms import EntryForm, RegisterForm
+from .models import Entry
 
 
 def register(request):
@@ -21,4 +32,48 @@ def register(request):
 
 
 def home(request):
+    if request.user.is_authenticated:
+        return redirect("entry_list")
     return render(request, "diary/home.html")
+
+
+class OwnEntryMixin(LoginRequiredMixin):
+    """Доступ только к записям текущего пользователя."""
+
+    model = Entry
+
+    def get_queryset(self):
+        return Entry.objects.filter(author=self.request.user)
+
+
+class EntryListView(OwnEntryMixin, ListView):
+    template_name = "diary/entry_list.html"
+    context_object_name = "entries"
+    paginate_by = 10
+
+
+class EntryDetailView(OwnEntryMixin, DetailView):
+    template_name = "diary/entry_detail.html"
+    context_object_name = "entry"
+
+
+class EntryCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
+    model = Entry
+    form_class = EntryForm
+    template_name = "diary/entry_form.html"
+    success_message = "Запись создана"
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
+
+class EntryUpdateView(OwnEntryMixin, SuccessMessageMixin, UpdateView):
+    form_class = EntryForm
+    template_name = "diary/entry_form.html"
+    success_message = "Запись обновлена"
+
+
+class EntryDeleteView(OwnEntryMixin, DeleteView):
+    template_name = "diary/entry_confirm_delete.html"
+    success_url = reverse_lazy("entry_list")

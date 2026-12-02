@@ -1,0 +1,22 @@
+{% extends "diary/base.html" %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+<article class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h3">{{ entry.title }}</h1>
+    <p class="text-body-secondary small">
+      Создана: {{ entry.created_at|date:"d.m.Y H:i" }}
+      {% if entry.updated_at|date:"d.m.Y H:i" != entry.created_at|date:"d.m.Y H:i" %}
+        · Изменена: {{ entry.updated_at|date:"d.m.Y H:i" }}
+      {% endif %}
+    </p>
+    <div class="mb-4">{{ entry.content|linebreaks }}</div>
+
+    <a href="{% url 'entry_list' %}" class="btn btn-outline-secondary">К списку</a>
+    <a href="{% url 'entry_update' entry.pk %}" class="btn btn-primary">Редактировать</a>
+    <a href="{% url 'entry_delete' entry.pk %}" class="btn btn-outline-danger">Удалить</a>
+  </div>
+</article>
+{% endblock %}

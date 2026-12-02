@@ -1,0 +1,53 @@
+{% extends "diary/base.html" %}
+
+{% block title %}Мои записи{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Мои записи</h1>
+  <a href="{% url 'entry_create' %}" class="btn btn-primary">Новая запись</a>
+</div>
+
+{% for entry in entries %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 card-title">
+        <a href="{% url 'entry_detail' entry.pk %}"
+           class="text-decoration-none">{{ entry.title }}</a>
+      </h2>
+      <p class="card-text text-body-secondary mb-2">
+        {{ entry.content|truncatechars:150 }}
+      </p>
+      <small class="text-body-secondary">
+        {{ entry.created_at|date:"d.m.Y H:i" }}
+      </small>
+    </div>
+  </div>
+{% empty %}
+  <div class="text-center text-body-secondary py-5">
+    Записей пока нет. <a href="{% url 'entry_create' %}">Создайте первую</a>.
+  </div>
+{% endfor %}
+
+{% if is_paginated %}
+  <nav>
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a>
+        </li>
+      {% endif %}
+      <li class="page-item disabled">
+        <span class="page-link">
+          {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+        </span>
+      </li>
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}
