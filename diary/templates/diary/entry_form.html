@@ -1,0 +1,94 @@
+{% extends "diary/base.html" %}
+{% load static %}
+
+{% block title %}{% if object %}Редактирование{% else %}Новая запись{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-4">
+          {% if object %}Редактирование записи{% else %}Новая запись{% endif %}
+        </h1>
+
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label">
+              {{ form.title.label }}
+            </label>
+            {{ form.title }}
+            {% for error in form.title.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <label class="form-label">Текст и заметки</label>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <div class="btn-group btn-group-sm">
+              <button type="button" id="mode-type" class="btn btn-primary">Печать</button>
+              <button type="button" id="mode-draw" class="btn btn-outline-primary">Рисование</button>
+            </div>
+
+            <div class="btn-group btn-group-sm">
+              <button type="button" id="tool-pen" class="btn btn-primary">Перо</button>
+              <button type="button" id="tool-marker" class="btn btn-outline-secondary">Маркер</button>
+              <button type="button" id="tool-eraser" class="btn btn-outline-secondary">Ластик</button>
+            </div>
+
+            <input type="color" id="pen-color" value="#000000"
+                   class="form-control form-control-color" title="Цвет">
+
+            <label class="small d-flex align-items-center gap-1">
+              Толщина
+              <input type="range" id="pen-width" min="1" max="40" value="4"
+                     class="form-range" style="width: 90px;">
+            </label>
+            <label class="small d-flex align-items-center gap-1">
+              Прозрачность
+              <input type="range" id="pen-opacity" min="5" max="100" value="100"
+                     class="form-range" style="width: 90px;">
+            </label>
+
+            <button type="button" id="undo" class="btn btn-sm btn-outline-secondary">Отменить</button>
+            <button type="button" id="clear" class="btn btn-sm btn-outline-danger">Стереть рисунок</button>
+          </div>
+
+          <div class="paper-wrap mb-2">
+            <div class="paper" id="paper">
+              {{ form.content }}
+              <canvas id="draw-canvas" class="paper-canvas"
+                      {% if object.handwritten %}data-existing="{{ object.handwritten.url }}"{% endif %}></canvas>
+            </div>
+          </div>
+          {% for error in form.content.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+          <div class="form-text mb-4">
+            «Печать» — набираете текст, «Рисование» — рисуете или выделяете маркером поверх него.
+            Пером планшета линия зависит от нажима.
+          </div>
+
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <a href="{% if object %}{% url 'entry_detail' object.pk %}{% else %}{% url 'entry_list' %}{% endif %}"
+             class="btn btn-outline-secondary">Отмена</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/draw.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,105 @@
+[data-bs-theme="sepia"] {
+  color-scheme: light;
+  --bs-body-color: #4b3b2a;
+  --bs-body-color-rgb: 75, 59, 42;
+  --bs-body-bg: #f4ecd8;
+  --bs-body-bg-rgb: 244, 236, 216;
+  --bs-emphasis-color: #2b2013;
+  --bs-emphasis-color-rgb: 43, 32, 19;
+  --bs-secondary-color: rgba(75, 59, 42, 0.75);
+  --bs-secondary-color-rgb: 75, 59, 42;
+  --bs-secondary-bg: #e9dfc4;
+  --bs-secondary-bg-rgb: 233, 223, 196;
+  --bs-tertiary-bg: #efe5cc;
+  --bs-tertiary-bg-rgb: 239, 229, 204;
+  --bs-border-color: #d6c8a6;
+  --bs-border-color-translucent: rgba(75, 59, 42, 0.175);
+  --bs-link-color: #8a4b0f;
+  --bs-link-color-rgb: 138, 75, 15;
+  --bs-link-hover-color: #5e3308;
+  --bs-link-hover-color-rgb: 94, 51, 8;
+}
+
+[data-bs-theme="midnight"] {
+  color-scheme: dark;
+  --bs-body-color: #c9d4ee;
+  --bs-body-color-rgb: 201, 212, 238;
+  --bs-body-bg: #0f1729;
+  --bs-body-bg-rgb: 15, 23, 41;
+  --bs-emphasis-color: #ffffff;
+  --bs-emphasis-color-rgb: 255, 255, 255;
+  --bs-secondary-color: rgba(201, 212, 238, 0.7);
+  --bs-secondary-color-rgb: 201, 212, 238;
+  --bs-secondary-bg: #1a2540;
+  --bs-secondary-bg-rgb: 26, 37, 64;
+  --bs-tertiary-bg: #141e36;
+  --bs-tertiary-bg-rgb: 20, 30, 54;
+  --bs-border-color: #2a3858;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.15);
+  --bs-link-color: #7fb0ff;
+  --bs-link-color-rgb: 127, 176, 255;
+  --bs-link-hover-color: #a8c8ff;
+  --bs-link-hover-color-rgb: 168, 200, 255;
+}
+
+/* Лист: текст + прозрачный слой рисунка */
+.paper-wrap {
+  overflow-x: auto;
+}
+
+.paper {
+  position: relative;
+  container-type: inline-size;
+  min-width: 640px;
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 1px var(--bs-border-color);
+  overflow: hidden;
+}
+
+.paper-text {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 3cqw;
+  font-family: system-ui, sans-serif;
+  font-size: 2.4cqw;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+}
+
+textarea.paper-text {
+  min-height: 50cqw;
+}
+
+.paper-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* в режиме печати клики проходят к тексту */
+}
+
+.paper.draw-mode .paper-canvas {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none; /* перо и палец рисуют, а не прокручивают страницу */
+}
+
+.paper-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}

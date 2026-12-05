@@ -1,0 +1,22 @@
+{% extends "diary/base.html" %}
+
+{% block title %}Удаление записи{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4 text-center">
+        <h1 class="h4 mb-3">Удалить запись?</h1>
+        <p>«{{ object.title }}» будет удалена без возможности восстановления.</p>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Да, удалить</button>
+          <a href="{% url 'entry_detail' object.pk %}"
+             class="btn btn-outline-secondary">Отмена</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

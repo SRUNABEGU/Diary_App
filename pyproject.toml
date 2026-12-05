@@ -6,11 +6,32 @@ authors = [
     {name = "ruslan",email = "ruslanpetryakov@yandex.ru"}
 ]
 readme = "README.md"
-requires-python = "^3.14"
+requires-python = ">=3.11"
 dependencies = [
+    "psycopg2-binary (>=2.9.13,<3.0.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)",
+    "pillow (>=13.0.0,<14.0.0)",
+    "django (>=5.2,<6.0)"
 ]
 
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.17.6"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+"config/settings.py" = ["E501"]

@@ -1,0 +1,10 @@
+{% extends "diary/base.html" %}
+
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-5 mb-3">Личный дневник</h1>
+  <p class="lead">Войдите или зарегистрируйтесь, чтобы начать вести записи.</p>
+  <a href="{% url 'login' %}" class="btn btn-primary me-2">Войти</a>
+  <a href="{% url 'register' %}" class="btn btn-outline-primary">Регистрация</a>
+</div>
+{% endblock %}
